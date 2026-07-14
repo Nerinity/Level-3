@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url('./assets/fonts/Oswald-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/Inter-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+}
+
+:root {
+  /* Primary background — near black / charcoal / graphite */
+  --dream-black: #08090b;
+  --dream-charcoal: #101216;
+  --dream-graphite: #1a1d22;
+  --dream-navy: #0b0e14;
+
+  /* Text */
+  --snow-white: #f2f3f5;
+  --mist-gray: #c7cbd1;
+  --slate-gray: #7c828d;
+  --fog-gray: #565b64;
+
+  /* Accents — used sparingly */
+  --inception-red: #8f2430;
+  --inception-red-bright: #b83341;
+  --frost-cyan: #7fb8c4;
+  --pale-gold: #b8a06a;
+
+  --border-hairline: rgba(199, 203, 209, 0.16);
+  --border-hairline-strong: rgba(199, 203, 209, 0.3);
+  --vignette: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+
+  --font-title: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-system: 'JetBrains Mono', ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dream-black);
+  color: var(--mist-gray);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+/* ---------- Typography layers ---------- */
+
+.layer-title {
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--snow-white);
+  line-height: 1.05;
+}
+
+.layer-protocol {
+  font-family: var(--font-system);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-gray);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.layer-narrative {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--mist-gray);
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Buttons ---------- */
+
+.protocol-button {
+  font-family: var(--font-system);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--snow-white);
+  background: transparent;
+  border: 1px solid var(--border-hairline-strong);
+  padding: 0.95em 2em;
+  cursor: pointer;
+  transition:
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+  position: relative;
+}
+
+.protocol-button:hover:not(:disabled) {
+  border-color: var(--frost-cyan);
+  color: var(--frost-cyan);
+  box-shadow: 0 0 18px -4px rgba(127, 184, 196, 0.5);
+}
+
+.protocol-button:active:not(:disabled) {
+  border-color: var(--inception-red-bright);
+  color: var(--inception-red-bright);
+  box-shadow: 0 0 18px -4px rgba(184, 51, 65, 0.55);
+}
+
+.protocol-button:disabled {
+  color: var(--fog-gray);
+  border-color: var(--border-hairline);
+  cursor: not-allowed;
+}
+
+.protocol-button--primary {
+  border-color: var(--inception-red);
+  color: var(--snow-white);
+}
+
+.protocol-button--primary:hover:not(:disabled) {
+  border-color: var(--inception-red-bright);
+  color: var(--snow-white);
+  background: rgba(143, 36, 48, 0.12);
+  box-shadow: 0 0 22px -4px rgba(184, 51, 65, 0.55);
+}
+
+.protocol-button--ghost {
+  border-color: transparent;
+  color: var(--slate-gray);
+}
+
+.protocol-button--ghost:hover:not(:disabled) {
+  border-color: var(--border-hairline-strong);
+  color: var(--mist-gray);
+  box-shadow: none;
+}
+
+/* ---------- Panels ---------- */
+
+.mission-panel {
+  background: rgba(16, 18, 22, 0.72);
+  border: 1px solid var(--border-hairline);
+  padding: 2rem;
+}
+
+.metadata-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  font-family: var(--font-system);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--slate-gray);
+}
+
+.metadata-row:last-child {
+  border-bottom: none;
+}
+
+.metadata-row .value {
+  color: var(--mist-gray);
+}
+
+/* ---------- Status states ---------- */
+
+.status-activated {
+  color: var(--frost-cyan);
+  text-shadow: 0 0 12px rgba(127, 184, 196, 0.55);
+}
+
+.status-locked {
+  color: var(--fog-gray);
+}
+
+.status-gold {
+  color: var(--pale-gold);
+  text-shadow: 0 0 10px rgba(184, 160, 106, 0.4);
+}
+
+/* ---------- Scrollbar (kept minimal, dark) ---------- */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline-strong);
+}
+
+/* ---------- Blinking cursor for typing effect ---------- */
+
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: var(--frost-cyan);
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Subtle glitch for invalid response ---------- */
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(-2px, 1px);
+    opacity: 0.7;
+  }
+  40% {
+    transform: translate(2px, -1px);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-1px, 0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(0);
+    opacity: 1;
+  }
+}
+
+.glitch {
+  animation: glitch 260ms ease;
+}
