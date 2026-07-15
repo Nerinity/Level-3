@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Scene } from '@/components/Scene'
 import { useDreamStore } from '@/state/store'
 import { writeDreamClosedNote } from '@/lib/dreamFiles'
+import { scheduleSelfDestruct } from '@/lib/selfDestruct'
 
 export function DreamClosed() {
   const closeDream = useDreamStore((s) => s.closeDream)
@@ -14,6 +15,7 @@ export function DreamClosed() {
     ran.current = true
     closeDream()
     writeDreamClosedNote()
+    scheduleSelfDestruct()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

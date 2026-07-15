@@ -7,11 +7,13 @@
   ],
   "permissions": [
     "core:default",
-    "fs:allow-app-write",
-    "fs:allow-app-write-recursive",
+    "fs:allow-write-text-file",
     {
       "identifier": "fs:scope",
-      "allow": [{ "path": "$APPLOCALDATA/**" }]
+      "allow": [
+        { "path": "$DESKTOP/THE_DREAM_HAS_CLOSED.txt" },
+        { "path": "$DESKTOP/LEVEL_III_Product_Intro_CN.txt" }
+      ]
     },
     "opener:default",
     "opener:allow-open-url",
