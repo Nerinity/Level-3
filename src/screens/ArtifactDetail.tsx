@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ARTIFACTS } from '@/data/content'
+import { ARTIFACTS, NUMBER_FACTS } from '@/data/content'
 import { ProtocolButton } from '@/components/ProtocolButton'
 import { useDreamStore } from '@/state/store'
 
@@ -33,45 +33,70 @@ export function ArtifactDetail({ id }: { id: string }) {
   }, [id])
 
   const image = IMAGES[id]
+  const isNumberDecryption = id === 'number-code'
 
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[rgba(8,9,11,0.94)] px-8 py-10 md:px-16">
+    <div className="flex h-full w-full items-start justify-center overflow-y-auto bg-[rgba(8,9,11,0.94)] px-8 py-14 md:px-16">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="flex max-h-full w-full max-w-4xl flex-col gap-8 overflow-y-auto md:flex-row md:items-center"
+        className="flex w-full max-w-2xl flex-col items-center text-center"
       >
         {image && (
-          <div className="mission-panel w-full shrink-0 overflow-hidden p-0 md:w-80">
-            <img src={image} alt={artifact.title} className="h-56 w-full object-cover md:h-72" />
+          <div className="mission-panel mb-8 w-full max-w-sm shrink-0 overflow-hidden p-0">
+            <img src={image} alt={artifact.title} className="h-56 w-full object-cover" />
           </div>
         )}
 
-        <div className="flex-1 text-left">
-          <div className="layer-protocol mb-2">
-            {artifact.code} ·{' '}
-            <span className={status === 'activated' ? 'status-activated' : 'status-locked'}>
-              {status === 'activated' ? 'STATUS: ACTIVATED' : 'STATUS: READING'}
-            </span>
-          </div>
-          <div className="layer-title mb-4 text-2xl md:text-3xl">{artifact.title}</div>
-          <div className="layer-protocol mb-6 normal-case tracking-normal text-[var(--slate-gray)]">
-            MOC element — {artifact.mocElement}
-          </div>
+        <div className="layer-protocol mb-2">
+          {artifact.code} ·{' '}
+          <span className={status === 'activated' ? 'status-activated' : 'status-locked'}>
+            {status === 'activated' ? 'STATUS: ACTIVATED' : 'STATUS: READING'}
+          </span>
+        </div>
+        <div className="layer-title mb-4 text-2xl md:text-3xl">{artifact.title}</div>
+        <div className="layer-protocol mb-8 normal-case tracking-normal text-[var(--slate-gray)]">
+          MOC element — {artifact.mocElement}
+        </div>
 
-          <div className="layer-narrative mb-8 max-w-xl">
-            {artifact.copy.map((line, i) => (
-              <p key={i} className="mb-3 last:mb-0">
-                {line}
-              </p>
+        {isNumberDecryption ? (
+          <div className="mission-panel mb-8 w-full max-w-lg">
+            {NUMBER_FACTS.map((fact, i) => (
+              <motion.div
+                key={fact.number}
+                initial={{ opacity: 0, y: -14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 + i * 0.35, ease: 'easeOut' }}
+                className="mb-5 text-center last:mb-0"
+              >
+                <div className="flex items-baseline justify-center gap-3">
+                  <span className="layer-title status-gold text-xl">{fact.number}</span>
+                  <span className="layer-protocol">{fact.label}</span>
+                </div>
+                <p className="layer-narrative mt-1">{fact.copy}</p>
+              </motion.div>
             ))}
           </div>
+        ) : (
+          <div className="layer-narrative mb-8 max-w-lg">
+            {artifact.copy.map((line, i) => (
+              <motion.p
+                key={i}
+                initial={{ opacity: 0, y: -14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 + i * 0.4, ease: 'easeOut' }}
+                className="mb-3 last:mb-0"
+              >
+                {line}
+              </motion.p>
+            ))}
+          </div>
+        )}
 
-          <ProtocolButton variant="primary" onClick={closeArtifact}>
-            Return to Map
-          </ProtocolButton>
-        </div>
+        <ProtocolButton variant="primary" onClick={closeArtifact}>
+          Return to Map
+        </ProtocolButton>
       </motion.div>
     </div>
   )

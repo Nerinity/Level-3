@@ -8,6 +8,7 @@ import { ArtifactMap } from '@/screens/ArtifactMap'
 import { FullDesignReading } from '@/screens/FullDesignReading'
 import { NumberDecryption } from '@/screens/NumberDecryption'
 import { FinalHiddenLayer } from '@/screens/FinalHiddenLayer'
+import { FileStatus } from '@/screens/FileStatus'
 import { RequiredFeedback } from '@/screens/RequiredFeedback'
 import { OwnershipTransfer } from '@/screens/OwnershipTransfer'
 import { DesignBook } from '@/screens/DesignBook'
@@ -23,6 +24,7 @@ const SCREENS = {
   'full-design-reading': FullDesignReading,
   'number-decryption': NumberDecryption,
   'final-hidden-layer': FinalHiddenLayer,
+  'file-status': FileStatus,
   'required-feedback': RequiredFeedback,
   'ownership-transfer': OwnershipTransfer,
   'design-book': DesignBook,

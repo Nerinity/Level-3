@@ -23,7 +23,7 @@ export function ClaimGift() {
             className="mb-10"
             rows={[
               ['Type', 'Physical Dream-World'],
-              ['Medium', 'LEGO · Snow · Architecture · Totem · Internality'],
+              ['Medium', 'LEGO · Inception · Nolan · Private Commission'],
               ['Status', 'Constructed and reserved under your name'],
             ]}
           />
@@ -45,7 +45,7 @@ export function ClaimGift() {
           <div className="layer-title mb-2 text-2xl md:text-3xl status-activated">Gift claimed.</div>
           <div className="layer-narrative mb-10">Level III is now open.</div>
 
-          <p className="layer-narrative mb-10 max-w-lg">
+          <p className="layer-narrative mb-10 w-max max-w-none whitespace-nowrap text-center">
             <span className="status-gold text-3xl font-medium">7</span> artifacts must be activated before the full
             design reading can be unlocked.
           </p>

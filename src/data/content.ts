@@ -56,7 +56,7 @@ export const ARTIFACTS: Artifact[] = [
     meaning: 'Happiness is not only a destination — it can be a path you are always welcome to re-enter.',
     image: 'infinity-slope',
     copy: [
-      'The Möbius slope is not a road that sends you away. It is a path that welcomes you back.',
+      'The infinity slope is not a road that sends you away. It is a path that welcomes you back.',
       'Here, you can turn, return, fall, laugh, begin again, and still belong.',
       'May this year give you a place like that.',
       'A place where your heart feels at peace. A place where the things you love make room for you. A place that says, every time you return:',
@@ -112,14 +112,10 @@ export const ARTIFACTS: Artifact[] = [
   {
     id: 'number-code',
     code: 'A07',
-    title: 'LVL II I',
-    mocElement: 'The freestanding title plaque',
-    meaning: 'A number, a title, and a birthday — folded into the same three characters.',
-    copy: [
-      'LVL III. Level III, with 2 and 1 hidden inside.',
-      'Look closer before you move on. Every number in this build was chosen — none of them are decoration.',
-      'The full decryption unlocks later, once every artifact has been activated.',
-    ],
+    title: 'NUMBER DECRYPTION',
+    mocElement: 'The LVL III plaque, and every count hidden around it',
+    meaning: 'A number, a title, and a birthday — folded into the same set of digits.',
+    copy: [],
   },
 ]
 
@@ -148,20 +144,45 @@ export const NUMBER_FACTS: NumberFact[] = [
   {
     number: '73',
     label: 'Lots',
-    // TODO(content): confirm this is still the right lucky number to reference.
-    copy: 'Your lucky number.',
+    copy: 'Your lucky numbers.',
   },
   {
     number: '11',
     label: 'Colors',
-    // TODO(content): PRD left this interpretation open ("这个怎么解读一下") — draft below, replace if you have a better read.
-    copy: 'A controlled palette for a private universe. Eleven colors, and not one of them was an accident.',
+    copy: 'The only palindromic prime with an even number of digits. Eleven colors, chosen with the same precision.',
   },
   {
     number: '8',
     label: 'Countries and regions',
     copy: 'Parts of the dream traveled across the real world to arrive here.',
   },
+]
+
+// The recap that unlocks once all 7 artifacts are activated — adapted from
+// the PRD's "complete dream system" background (section 2), tying every
+// artifact together into one worldview.
+export const FULL_DESIGN_READING_LINES: string[] = [
+  'Together, these pieces form one complete dream system.',
+  'The totem is the entrance.',
+  'The fortress is the inner world it protects.',
+  'The infinity slope is the love that can be returned to, endlessly — home is wherever the heart settles.',
+  'The snow mountain is the long pursuit.',
+  'The hidden gate is the deeper entrance beneath it.',
+  'The seven pines mark the month you were born.',
+  'And LVL III carries three things at once — the level itself, the numbers 2 and 1, and the hidden Roman-numeral code inside your birthday.',
+]
+
+// The private, third-layer reveal. Verbatim from the PRD.
+export const FINAL_HIDDEN_LAYER_LINES: string[] = [
+  'This is Level III.',
+  'Level I was only the beginning. Level II went further.',
+  'But Level III is where the dream becomes real enough to stay.',
+  'The snow level. The fortress level. The level built with patience, care, and hidden signs that know your name.',
+  'And III is not only the number of the level.',
+  'The third sign. The third arrival. The third guest inside your dream and your world.',
+  'Not another level to pass through.',
+  'The deepest one.',
+  'The best one.',
 ]
 
 export const README_FIRST = `README:

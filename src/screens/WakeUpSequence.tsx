@@ -45,6 +45,7 @@ export function WakeUpSequence() {
             exit={{ opacity: 0, scale: 1.3 }}
             transition={{ duration: 0.3 }}
             className="layer-title text-8xl md:text-9xl"
+            style={{ color: 'var(--inception-blue-bright)', textShadow: '0 0 32px rgba(90, 171, 242, 0.65)' }}
           >
             {count}
           </motion.div>

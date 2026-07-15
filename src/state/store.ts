@@ -11,6 +11,7 @@ export const SCREEN_ORDER = [
   'full-design-reading',
   'number-decryption',
   'final-hidden-layer',
+  'file-status',
   'required-feedback',
   'ownership-transfer',
   'design-book',

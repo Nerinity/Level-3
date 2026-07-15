@@ -40,6 +40,8 @@
   /* Accents — used sparingly */
   --inception-red: #8f2430;
   --inception-red-bright: #b83341;
+  --inception-blue: #2f86d6;
+  --inception-blue-bright: #5aabf2;
   --frost-cyan: #7fb8c4;
   --pale-gold: #b8a06a;
 
@@ -120,9 +122,10 @@ body {
   font-weight: 500;
   color: var(--snow-white);
   background: transparent;
-  border: 1px solid var(--border-hairline-strong);
+  border: 1px solid rgba(47, 134, 214, 0.45);
   padding: 0.95em 2em;
   cursor: pointer;
+  box-shadow: 0 0 10px -4px rgba(47, 134, 214, 0.4);
   transition:
     border-color 220ms ease,
     color 220ms ease,
@@ -132,33 +135,35 @@ body {
 }
 
 .protocol-button:hover:not(:disabled) {
-  border-color: var(--frost-cyan);
-  color: var(--frost-cyan);
-  box-shadow: 0 0 18px -4px rgba(127, 184, 196, 0.5);
+  border-color: var(--inception-blue-bright);
+  color: var(--inception-blue-bright);
+  box-shadow: 0 0 18px -4px rgba(90, 171, 242, 0.6);
 }
 
 .protocol-button:active:not(:disabled) {
-  border-color: var(--inception-red-bright);
-  color: var(--inception-red-bright);
-  box-shadow: 0 0 18px -4px rgba(184, 51, 65, 0.55);
+  border-color: var(--inception-blue-bright);
+  color: var(--inception-blue-bright);
+  box-shadow: 0 0 24px -2px rgba(90, 171, 242, 0.75);
 }
 
 .protocol-button:disabled {
   color: var(--fog-gray);
   border-color: var(--border-hairline);
+  box-shadow: none;
   cursor: not-allowed;
 }
 
 .protocol-button--primary {
-  border-color: var(--inception-red);
+  border-color: var(--inception-blue);
   color: var(--snow-white);
+  box-shadow: 0 0 16px -3px rgba(47, 134, 214, 0.65);
 }
 
 .protocol-button--primary:hover:not(:disabled) {
-  border-color: var(--inception-red-bright);
+  border-color: var(--inception-blue-bright);
   color: var(--snow-white);
-  background: rgba(143, 36, 48, 0.12);
-  box-shadow: 0 0 22px -4px rgba(184, 51, 65, 0.55);
+  background: rgba(47, 134, 214, 0.12);
+  box-shadow: 0 0 26px -3px rgba(90, 171, 242, 0.8);
 }
 
 .protocol-button--ghost {
@@ -275,4 +280,16 @@ body {
 
 .glitch {
   animation: glitch 260ms ease;
+}
+
+/* ---------- Pulse for the next clickable artifact hotspot ---------- */
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 16px 1px rgba(47, 134, 214, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 26px 4px rgba(90, 171, 242, 0.8);
+  }
 }
