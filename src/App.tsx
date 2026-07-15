@@ -6,7 +6,6 @@ import { BirthdayMessage } from '@/screens/BirthdayMessage'
 import { ClaimGift } from '@/screens/ClaimGift'
 import { ArtifactMap } from '@/screens/ArtifactMap'
 import { FullDesignReading } from '@/screens/FullDesignReading'
-import { NumberDecryption } from '@/screens/NumberDecryption'
 import { FinalHiddenLayer } from '@/screens/FinalHiddenLayer'
 import { FileStatus } from '@/screens/FileStatus'
 import { RequiredFeedback } from '@/screens/RequiredFeedback'
@@ -22,7 +21,6 @@ const SCREENS = {
   'claim-gift': ClaimGift,
   'artifact-map': ArtifactMap,
   'full-design-reading': FullDesignReading,
-  'number-decryption': NumberDecryption,
   'final-hidden-layer': FinalHiddenLayer,
   'file-status': FileStatus,
   'required-feedback': RequiredFeedback,

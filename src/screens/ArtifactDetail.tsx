@@ -67,14 +67,18 @@ export function ArtifactDetail({ id }: { id: string }) {
                 key={fact.number}
                 initial={{ opacity: 0, y: -14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 + i * 0.35, ease: 'easeOut' }}
+                transition={{ duration: 0.6, delay: 0.2 + i * 0.45, ease: 'easeOut' }}
                 className="mb-5 text-center last:mb-0"
               >
-                <div className="flex items-baseline justify-center gap-3">
+                <div className="mb-1 flex items-baseline justify-center gap-3">
                   <span className="layer-title status-gold text-xl">{fact.number}</span>
                   <span className="layer-protocol">{fact.label}</span>
                 </div>
-                <p className="layer-narrative mt-1">{fact.copy}</p>
+                {fact.copy.map((line, j) => (
+                  <p key={j} className="layer-narrative">
+                    {line}
+                  </p>
+                ))}
               </motion.div>
             ))}
           </div>
@@ -85,7 +89,7 @@ export function ArtifactDetail({ id }: { id: string }) {
                 key={i}
                 initial={{ opacity: 0, y: -14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 + i * 0.4, ease: 'easeOut' }}
+                transition={{ duration: 0.5, delay: 0.2 + i * 0.28, ease: 'easeOut' }}
                 className="mb-3 last:mb-0"
               >
                 {line}

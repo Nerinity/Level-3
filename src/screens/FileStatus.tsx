@@ -34,13 +34,10 @@ export function FileStatus() {
           ]}
         />
 
-        <div className="flex flex-col items-center gap-4">
-          <ProtocolButton variant="primary" onClick={openBrickLinkStudio} className="w-full">
-            View the MOC on BrickLink Studio
-          </ProtocolButton>
-
+        <div className="flex flex-col items-center gap-3">
           {isStudioFileAvailable() && (
             <ProtocolButton
+              variant="primary"
               onClick={async () => {
                 const opened = await openStudioFile()
                 setOpenedFile(opened)
@@ -50,6 +47,10 @@ export function FileStatus() {
               {openedFile ? 'Studio File Opened' : 'Open Studio File (.io)'}
             </ProtocolButton>
           )}
+
+          <ProtocolButton variant="ghost" onClick={openBrickLinkStudio} className="w-full">
+            View on BrickLink Studio (requires login)
+          </ProtocolButton>
         </div>
       </motion.div>
 

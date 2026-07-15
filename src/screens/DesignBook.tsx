@@ -15,8 +15,8 @@ export function DesignBook() {
   const goNext = useDreamStore((s) => s.goNext)
 
   return (
-    <Scene variant="fortress" align="left" dim="heavy">
-      <div className="mx-auto w-full max-w-xl">
+    <Scene variant="fortress" align="center" dim="heavy">
+      <div className="mx-auto w-full max-w-xl text-center">
         <p className="layer-narrative mb-8">The digital dream has completed its delivery.</p>
 
         <p className="layer-protocol mb-4">You may now access</p>

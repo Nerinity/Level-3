@@ -16,7 +16,7 @@ export function FinalHiddenLayer() {
             key={i}
             initial={{ opacity: 0, y: -18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 + i * 0.6, ease: 'easeOut' }}
+            transition={{ duration: 0.6, delay: 0.4 + i * 0.4, ease: 'easeOut' }}
             className={
               i === 0
                 ? 'layer-title mb-6 text-3xl md:text-4xl'
@@ -31,7 +31,7 @@ export function FinalHiddenLayer() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.4 + LINES.length * 0.6 + 0.8 }}
+        transition={{ duration: 1, delay: 0.4 + LINES.length * 0.4 + 0.6 }}
         className="mt-12"
       >
         <ProtocolButton variant="primary" onClick={goNext}>

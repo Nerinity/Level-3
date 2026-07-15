@@ -9,7 +9,6 @@ export const SCREEN_ORDER = [
   'claim-gift',
   'artifact-map',
   'full-design-reading',
-  'number-decryption',
   'final-hidden-layer',
   'file-status',
   'required-feedback',
